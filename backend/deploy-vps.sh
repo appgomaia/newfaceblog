@@ -235,6 +235,76 @@ server {
     add_header X-Content-Type-Options nosniff;
     add_header X-XSS-Protection "1; mode=block";
 
+    # Rate limiting
+    limit_req_zone $binary_remote_addr zone=api:10m rate=10r/s;
+
+    # API Server
+    server {
+        listen 80;
+        server_name api.faceblog.com.br;
+        
+        location /api/ {
+            limit_req zone=api burst=20 nodelay;
+            proxy_pass http://localhost:5000;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+            
+            # CORS
+            add_header Access-Control-Allow-Origin "*" always;
+            add_header Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS" always;
+            add_header Access-Control-Allow-Headers "Authorization, Content-Type, X-API-Key" always;
+        }
+    }
+
+    # Multi-tenant frontend (wildcard)
+    server {
+        listen 80;
+        server_name *.faceblog.com.br;
+        
+        # Extract tenant from subdomain
+        set $tenant "";
+        if ($host ~* ^([^.]+)\.faceblog\.com\.br$) {
+            set $tenant $1;
+        }
+        
+        # Skip system subdomains
+        if ($tenant ~* ^(api|admin|www)$) {
+            return 404;
+        }
+        
+        location / {
+            proxy_pass http://localhost:3000;
+            proxy_set_header Host $host;
+            proxy_set_header X-Tenant $tenant;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+        }
+    }
+
+    # Admin panel
+    server {
+        listen 80;
+        server_name admin.faceblog.com.br;
+        
+        location / {
+            proxy_pass http://localhost:3001;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+        }
+    }
+
+    # Main domain redirect
+    server {
+        listen 80;
+        server_name faceblog.com.br www.faceblog.com.br;
+        return 301 https://admin.faceblog.com.br$request_uri;
+    }
+
     # API proxy
     location /api/ {
         proxy_pass http://localhost:5000;
@@ -245,7 +315,7 @@ server {
         proxy_set_header X-Real-IP \$remote_addr;
         proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto \$scheme;
-        proxy_cache_bypass \$http_upgrade;
+        
         proxy_read_timeout 300s;
         proxy_connect_timeout 75s;
     }

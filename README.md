@@ -1,16 +1,20 @@
-# 📝 Blog-as-a-Service (BaaS) - FaceBlog
+# 🚀 FaceBlog - Multi-Tenant Blog-as-a-Service
 
-Um serviço centralizado de blog multi-tenant que permite a todos os projetos ter um sistema de blog moderno, escalável e facilmente atualizável, funcionando como um **SaaS interno**.
+**Production-ready multi-tenant blog platform with automated client management, custom domains, and enterprise-grade infrastructure.**
 
-## 🎯 **Visão Geral**
+🌐 **Live Demo**: https://faceblog.top  
+🔧 **Admin Panel**: https://admin.faceblog.top  
+📡 **API**: https://api.faceblog.top  
 
-Este projeto implementa a proposta detalhada no documento `BLOG_SERVICE_PROPOSAL.md`, oferecendo:
+## ✨ **Key Features**
 
-- **Multi-tenancy**: Cada cliente tem seu próprio schema isolado
-- **API Keys únicas**: Autenticação e autorização granular
-- **Configurações customizáveis**: Temas, campos extras, integrações
-- **Integração BigWriter**: IA para geração de conteúdo
-- **Interface moderna**: React + TypeScript + Tailwind CSS
+- 🏢 **Multi-Tenant Architecture** - Complete tenant isolation with custom domains
+- 🤖 **Automated Client Setup** - CLI, API, and web dashboard for client management  
+- 🌍 **Custom Domains** - Support for client-specific domains (e.g., blog.client.com)
+- 🔐 **Native Authentication** - JWT-based auth with bcrypt password hashing
+- ⚡ **Production Infrastructure** - VPS deployment with PostgreSQL, Nginx, PM2
+- ☁️ **CloudFlare Integration** - CDN, SSL, DDoS protection, and DNS management
+- 📊 **Client Automation** - Batch client creation, API management, statistics
 
 ## 🏗️ **Arquitetura**
 
@@ -40,11 +44,12 @@ Este projeto implementa a proposta detalhada no documento `BLOG_SERVICE_PROPOSAL
 - **Lucide React** para ícones
 - **Axios** para requisições HTTP
 
-### Backend (Planejado)
-- **Node.js** + **TypeScript** + **Express**
-- **PostgreSQL** + **Supabase** (multi-schema)
-- **Redis** para cache
-- **Docker** + **Kubernetes/Railway** para deploy
+### Backend (Production-Ready)
+- **Node.js** + **Express** + **PostgreSQL** (native)
+- **JWT Authentication** + **bcrypt** password hashing
+- **PM2** process management + **Nginx** reverse proxy
+- **CloudFlare** CDN + SSL + DDoS protection
+- **VPS Deployment** (65.181.118.38) with automated setup
 
 ## 📁 **Estrutura do Projeto**
 
