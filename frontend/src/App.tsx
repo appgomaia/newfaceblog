@@ -15,6 +15,7 @@ import Quizzes from './pages/Quizzes';
 import Leaderboards from './pages/Leaderboards';
 import Rewards from './pages/Rewards';
 import SocialIntegrations from './pages/SocialIntegrations';
+import Settings from './pages/Settings';
 
 function App() {
   return (
@@ -37,7 +38,7 @@ function App() {
             <Route path="rewards" element={<Rewards />} />
             <Route path="social-integrations" element={<SocialIntegrations />} />
             <Route path="analytics" element={<div className="p-6"><h1 className="text-2xl font-bold">Analytics</h1><p className="text-gray-600 mt-2">Página em desenvolvimento...</p></div>} />
-            <Route path="settings" element={<div className="p-6"><h1 className="text-2xl font-bold">Configurações</h1><p className="text-gray-600 mt-2">Página em desenvolvimento...</p></div>} />
+            <Route path="settings" element={<Settings />} />
           </Route>
         </Routes>
       </div>

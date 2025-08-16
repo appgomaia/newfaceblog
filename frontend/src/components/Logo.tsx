@@ -18,9 +18,9 @@ const Logo: React.FC<LogoProps> = ({
   };
 
   const textSizeClasses = {
-    sm: 'text-lg',
-    md: 'text-xl',
-    lg: 'text-2xl'
+    sm: 'text-xl',
+    md: 'text-2xl',
+    lg: 'text-3xl'
   };
 
   return (

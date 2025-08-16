@@ -57,8 +57,8 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="flex items-center justify-center h-16 border-b border-gray-200">
-          <Logo size="md" showText={true} />
+        <div className="flex items-center justify-center h-16 border-b border-gray-200 px-4">
+          <Logo size="lg" showText={true} className="w-full justify-center" />
         </div>
 
         <nav className="mt-8">
