@@ -6,7 +6,7 @@ const { createClient } = require('@supabase/supabase-js');
 require('dotenv').config();
 
 const app = express();
-const PORT = process.env.PORT || 5001;
+const PORT = process.env.PORT || 5000;
 
 // Supabase configuration
 const supabaseUrl = process.env.SUPABASE_URL || 'https://your-project.supabase.co';
@@ -610,7 +610,7 @@ app.post('/api/quizzes', async (req, res) => {
 });
 
 // Ranking/Leaderboard endpoints
-app.get('/api/leaderboard', async (req, res) => {
+app.get('/api/leaderboards', async (req, res) => {
   try {
     const { data, error } = await supabase
       .from('user_points')
@@ -876,6 +876,54 @@ app.post('/api/users', async (req, res) => {
     res.status(500).json({
       success: false,
       error: 'Failed to create user',
+      details: error.message
+    });
+  }
+});
+
+// Deployment endpoints (for frontend compatibility)
+app.get('/api/v1/deployment/all', async (req, res) => {
+  try {
+    // Mock deployment data for now
+    res.json({
+      success: true,
+      data: [
+        {
+          id: 'demo-deployment-1',
+          name: 'Demo Blog Deployment',
+          status: 'active',
+          url: 'https://demo.faceblog.top',
+          created_at: new Date().toISOString(),
+          updated_at: new Date().toISOString()
+        }
+      ]
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      error: 'Failed to fetch deployments',
+      details: error.message
+    });
+  }
+});
+
+app.get('/api/v1/deployment/analytics', async (req, res) => {
+  try {
+    // Mock analytics data for now
+    res.json({
+      success: true,
+      data: {
+        total_deployments: 1,
+        active_deployments: 1,
+        total_visits: 1250,
+        total_articles: 5,
+        total_users: 3
+      }
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      error: 'Failed to fetch analytics',
       details: error.message
     });
   }
